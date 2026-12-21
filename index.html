@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cupons do Jacob | Entrando no grupo...</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;height:100%;background:#120e0c;color:#fff;font-family:Arial,Helvetica,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}
+  .tag{background:#ffd600;color:#000;font-weight:800;font-size:22px;padding:8px 16px;border-radius:10px}
+  p{margin:0;font-size:17px;opacity:.85}
+  .spin{width:34px;height:34px;border:4px solid #ffffff33;border-top-color:#25d366;border-radius:50%;animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  a.btn{background:#25d366;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:14px 22px;border-radius:12px}
+</style>
+<script>
+  var GRUPO = "https://chat.whatsapp.com/Dv8uK72rpG7CWeyyfbDu2k";
+  var foi = false;
+  function ir(){ if(foi) return; foi = true; window.location.replace(GRUPO); }
+
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;t.onload=function(){setTimeout(ir,350)};t.onerror=ir;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2244679616485360');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'Grupo Cupons do Jacob'});
+
+  // nunca segura a pessoa mais que 1,5 s, mesmo se o pixel demorar
+  setTimeout(ir, 1500);
+</script>
+</head>
+<body>
+<main>
+  <div class="tag">CUPONS DO JACOB</div>
+  <div class="spin"></div>
+  <p>Abrindo o grupo no WhatsApp...</p>
+  <a class="btn" href="https://chat.whatsapp.com/Dv8uK72rpG7CWeyyfbDu2k" onclick="foi=true">Não abriu? Toque aqui para entrar</a>
+</main>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2244679616485360&ev=PageView&noscript=1"></noscript>
+</body>
+</html>
