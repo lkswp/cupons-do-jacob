@@ -3,42 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cupons do Jacob | Entrando no grupo...</title>
+<title>Cupons do Jacob | Grupo no WhatsApp</title>
 <meta name="robots" content="noindex">
 <style>
   html,body{margin:0;height:100%;background:#120e0c;color:#fff;font-family:Arial,Helvetica,sans-serif}
   main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}
   .tag{background:#ffd600;color:#000;font-weight:800;font-size:22px;padding:8px 16px;border-radius:10px}
-  p{margin:0;font-size:17px;opacity:.85}
-  .spin{width:34px;height:34px;border:4px solid #ffffff33;border-top-color:#25d366;border-radius:50%;animation:s .8s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  a.btn{background:#25d366;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:14px 22px;border-radius:12px}
+  p{margin:0;font-size:17px;line-height:1.4;opacity:.9;max-width:340px}
+  a.btn{display:block;width:100%;max-width:340px;box-sizing:border-box;background:#25d366;color:#06210f;text-decoration:none;font-weight:800;font-size:21px;padding:20px 18px;border-radius:14px}
+  #ajuda{display:none;font-size:15px}
+  #ajuda a{color:#25d366}
 </style>
 <script>
-  var GRUPO = "https://chat.whatsapp.com/Dv8uK72rpG7CWeyyfbDu2k";
-  var foi = false;
-  function ir(){ if(foi) return; foi = true; window.location.replace(GRUPO); }
+  var CODIGO = "Dv8uK72rpG7CWeyyfbDu2k";
+  var CONVITE = "https://chat.whatsapp.com/" + CODIGO;
+  var APP = "whatsapp://chat/?code=" + CODIGO; // mesmo link que a página do WhatsApp usa
+  var CELULAR = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var tentou = false, abriu = false, auto = false;
 
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;t.onload=function(){setTimeout(ir,350)};t.onerror=ir;
+  t.src=v;t.onload=function(){setTimeout(automatico,500)};t.onerror=automatico;
   s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '2244679616485360');
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', {content_name: 'Grupo Cupons do Jacob'});
+  setTimeout(automatico, 2000);
 
-  // nunca segura a pessoa mais que 1,5 s, mesmo se o pixel demorar
-  setTimeout(ir, 1500);
+  function automatico(){
+    if (auto) return; auto = true;
+    if (!CELULAR) { location.replace(CONVITE); return; }
+    if (!tentou) abrir();
+  }
+  function abrir(){
+    tentou = true;
+    location.href = APP;
+    setTimeout(function(){
+      var a = document.getElementById('ajuda');
+      if (!abriu && a) a.style.display = 'block';
+    }, 1800);
+  }
+  function tocar(ev){
+    ev.preventDefault();
+    fbq('trackCustom', 'TocouEntrar');
+    abrir();
+  }
+  // a página some da tela = o aplicativo abriu
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden && tentou && !abriu) { abriu = true; fbq('trackCustom', 'SaiuParaOApp'); }
+  });
 </script>
 </head>
 <body>
 <main>
   <div class="tag">CUPONS DO JACOB</div>
-  <div class="spin"></div>
-  <p>Abrindo o grupo no WhatsApp...</p>
-  <a class="btn" href="https://chat.whatsapp.com/Dv8uK72rpG7CWeyyfbDu2k" onclick="foi=true">Não abriu? Toque aqui para entrar</a>
+  <p>Ofertas e cupons de câmera, lente e acessórios. Grupo grátis no WhatsApp.</p>
+  <a class="btn" href="https://chat.whatsapp.com/Dv8uK72rpG7CWeyyfbDu2k" onclick="tocar(event)">Entrar no grupo</a>
+  <p id="ajuda">Não abriu? Toque nos três pontinhos do topo e escolha abrir no navegador, ou <a href="https://chat.whatsapp.com/Dv8uK72rpG7CWeyyfbDu2k">use o link do convite</a>.</p>
 </main>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2244679616485360&ev=PageView&noscript=1"></noscript>
 </body>
