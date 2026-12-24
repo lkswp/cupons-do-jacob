@@ -44,10 +44,18 @@
   <p class="fim">Os links do grupo são de afiliado: podemos ganhar comissão, sem custo a mais pra você.</p>
 </main>
 <script>
-  // Lead = tocou para entrar. O link é o convite normal: abre sozinho no WhatsApp, inclusive dentro do Instagram.
+  // Lead = tocou para entrar. No celular abre direto no app; se não abrir, vai para o convite normal.
   var bt = document.getElementById('entrar'), contou = false;
-  bt.addEventListener('click', function () {
+  var CELULAR = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  bt.addEventListener('click', function (ev) {
     if (!contou) { contou = true; fbq('track', 'Lead', {content_name: 'Achadinhos Casa'}); }
+    if (!CELULAR) return;
+    ev.preventDefault();
+    var saiu = false;
+    function marcar() { if (document.hidden && !saiu) { saiu = true; fbq('trackCustom', 'SaiuParaOApp'); } }
+    document.addEventListener('visibilitychange', marcar);
+    setTimeout(function () { location.href = 'whatsapp://chat/?code=' + bt.href.split('/').pop(); }, 150);
+    setTimeout(function () { if (!saiu && !document.hidden) location.href = bt.href; }, 2200);
   });
   document.getElementById('copiar').addEventListener('click', function () {
     var b = this, link = bt.href;
