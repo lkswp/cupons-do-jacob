@@ -12,7 +12,7 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#fff6dc;color:#3a2417;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  main{min-height:100vh;min-height:100svh;max-width:440px;margin:0 auto;padding:22px 22px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+  main{min-height:88vh;min-height:88svh;max-width:440px;margin:0 auto;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
   img{width:min(46vw,190px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 8px 26px rgba(120,80,20,.25)}
   h1{margin:0;font-size:27px;line-height:1.18;font-weight:800;text-wrap:balance}
   p{margin:0;font-size:17px;line-height:1.45}
@@ -21,6 +21,14 @@
   .btn:focus-visible,button:focus-visible{outline:3px solid #3a2417;outline-offset:3px}
   .fim{font-size:14px;color:#6a4d39}
   button{font:inherit;font-size:15px;min-height:44px;background:none;border:0;color:#3a2417;text-decoration:underline;padding:8px 12px}
+  section{max-width:440px;margin:0 auto;padding:8px 22px 36px}
+  h2{font-size:21px;line-height:1.25;margin:28px 0 10px}
+  ul{margin:0;padding-left:20px;font-size:17px;line-height:1.6}
+  details{border-top:1px solid #e3cf9d;padding:4px 0}
+  details:last-of-type{border-bottom:1px solid #e3cf9d}
+  summary{font-size:17px;font-weight:700;padding:12px 0;cursor:pointer}
+  details p{font-size:16px;padding:0 0 14px}
+  section .btn{margin-top:28px;text-align:center}
 </style>
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -38,16 +46,30 @@
   <img src="grupo.jpg" width="190" height="190" alt="Achadinhos do Jacob">
   <h1>Ofertas de coisas úteis pra sua casa</h1>
   <p>Cozinha, organização, limpeza e utilidades, direto no seu WhatsApp.</p>
-  <a class="btn" id="entrar" href="https://chat.whatsapp.com/JvDlHWYBrjH2YDDodJJjLS">Entrar no grupo grátis</a>
+  <a class="btn entrar" id="entrar" href="https://chat.whatsapp.com/JvDlHWYBrjH2YDDodJJjLS">Entrar no grupo grátis</a>
   <p class="fim">Só avisos de oferta, sem conversa. Você sai quando quiser.</p>
   <button id="copiar" type="button">Não abriu? Copiar o convite</button>
-  <p class="fim">Os links do grupo são de afiliado: podemos ganhar comissão, sem custo a mais pra você.</p>
 </main>
+<section>
+  <h2>O que chega no grupo</h2>
+  <ul>
+    <li>Panelas, potes e utensílios de cozinha</li>
+    <li>Organizadores pra armário, pia e gaveta</li>
+    <li>Limpeza, cama, mesa e banho</li>
+    <li>Ferramentas e utilidades do dia a dia</li>
+  </ul>
+  <h2>Dúvidas rápidas</h2>
+  <details><summary>É de graça mesmo?</summary><p>É. Os links são de afiliado: podemos ganhar uma comissão da loja quando você compra, sem custo a mais pra você.</p></details>
+  <details><summary>Vai encher meu celular de mensagem?</summary><p>Só o administrador posta, das 8h às 23h. Dá pra silenciar e olhar quando quiser.</p></details>
+  <details><summary>Como sei que não é golpe?</summary><p>A compra é sempre no site da loja, como Mercado Livre e Amazon. A gente nunca chama ninguém no privado nem pede dados.</p></details>
+  <details><summary>O preço é garantido?</summary><p>Preço e cupom mudam a qualquer momento. Confira na loja antes de pagar.</p></details>
+  <a class="btn entrar" href="https://chat.whatsapp.com/JvDlHWYBrjH2YDDodJJjLS">Entrar no grupo grátis</a>
+</section>
 <script>
   // Lead = tocou para entrar. No celular abre direto no app; se não abrir, vai para o convite normal.
   var bt = document.getElementById('entrar'), contou = false;
   var CELULAR = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  bt.addEventListener('click', function (ev) {
+  function entrar(ev) {
     if (!contou) { contou = true; fbq('track', 'Lead', {content_name: 'Achadinhos Casa'}); }
     if (!CELULAR) return;
     ev.preventDefault();
@@ -56,7 +78,8 @@
     document.addEventListener('visibilitychange', marcar);
     setTimeout(function () { location.href = 'whatsapp://chat/?code=' + bt.href.split('/').pop(); }, 150);
     setTimeout(function () { if (!saiu && !document.hidden) location.href = bt.href; }, 2200);
-  });
+  }
+  document.querySelectorAll('.entrar').forEach(function (b) { b.addEventListener('click', entrar); });
   document.getElementById('copiar').addEventListener('click', function () {
     var b = this, link = bt.href;
     function ok() { b.textContent = 'Convite copiado! Cole numa conversa do WhatsApp e toque nele'; fbq('trackCustom', 'CopiouConvite'); }
